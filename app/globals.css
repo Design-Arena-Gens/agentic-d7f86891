@@ -1,0 +1,126 @@
+/* CSS Variables for theme */
+:root {
+  --bg: #0b0f14;
+  --card: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --text: #e9eef6;
+  --muted: #9fb2c8;
+  --accent: #7aa2ff;
+  --accent-2: #64ffd3;
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; }
+
+/* Modern base styles */
+body {
+  background: radial-gradient(1200px 800px at 10% -20%, rgba(122,162,255,0.25), transparent 50%),
+              radial-gradient(1000px 600px at 90% 120%, rgba(100,255,211,0.20), transparent 50%),
+              linear-gradient(180deg, #0b0f14 0%, #0a0d12 100%);
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.section {
+  padding: 96px 0;
+}
+
+.glass {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #0a0d12;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  box-shadow: 0 10px 20px rgba(122, 162, 255, 0.25);
+}
+.btn:hover { transform: translateY(-2px) scale(1.01); filter: brightness(1.05); }
+.btn:active { transform: translateY(0) scale(0.99); }
+
+.link-muted { color: var(--muted); text-decoration: none; }
+.link-muted:hover { color: var(--text); }
+
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+/* Animations */
+.fade-in-up { opacity: 0; transform: translateY(12px); animation: fadeUp .8s ease forwards; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+.scale-hover { transition: transform .2s ease, filter .2s ease; }
+.scale-hover:hover { transform: translateY(-4px) scale(1.02); filter: brightness(1.08); }
+
+/* Typography */
+h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.05; margin: 0; }
+h2 { font-size: clamp(28px, 4vw, 40px); margin: 0; }
+h3 { font-size: clamp(20px, 3vw, 24px); margin: 0; }
+p { font-size: 18px; color: var(--muted); line-height: 1.7; }
+
+/* Hero specific */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.hero-content { text-align: center; z-index: 2; }
+.hero-badges { display: inline-flex; gap: 10px; margin-top: 18px; }
+
+/* Parallax shapes */
+.shape { position: absolute; border-radius: 50%; filter: blur(36px); opacity: 0.35; }
+.shape.s1 { width: 420px; height: 420px; background: #7aa2ff; top: -80px; left: -120px; }
+.shape.s2 { width: 360px; height: 360px; background: #64ffd3; bottom: -120px; right: -120px; }
+.shape.s3 { width: 220px; height: 220px; background: #9f7aff; top: 30%; right: 12%; opacity: .25; }
+
+/* Sections */
+.section-title { margin-bottom: 18px; opacity: .9; }
+.section-subtitle { margin-bottom: 36px; }
+
+/* Skills */
+.skills-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.skill-card { padding: 18px; text-align: center; }
+.skill-icon { width: 40px; height: 40px; margin: 0 auto 10px; color: var(--accent-2); }
+
+/* Projects */
+.projects-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.project-card { overflow: hidden; }
+.project-media { width: 100%; aspect-ratio: 16/10; background: linear-gradient(135deg, rgba(122,162,255,.2), rgba(100,255,211,.2)); border-bottom: 1px solid var(--card-border); }
+.project-body { padding: 16px; }
+
+/* About */
+.about-wrap { display: grid; gap: 32px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .about-wrap { grid-template-columns: 0.9fr 1.1fr; align-items: center; } }
+.profile-photo { width: 180px; height: 180px; border-radius: 50%; border: 2px solid var(--card-border); box-shadow: var(--shadow); }
+
+/* Header */
+.header { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(11,15,20,.55); }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+.nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+.nav a:hover { color: var(--text); }
+.nav-links { display: flex; gap: 18px; }
+
+/* Footer */
+.footer { padding: 40px 0; color: var(--muted); text-align: center; border-top: 1px solid rgba(255,255,255,.08); }
